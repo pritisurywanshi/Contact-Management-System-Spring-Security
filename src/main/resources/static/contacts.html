@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Contact Management System</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    margin:40px;
+}
+
+h2{
+    text-align:center;
+    color:#333;
+}
+
+table{
+    width:80%;
+    margin:auto;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0px 0px 10px gray;
+}
+
+th{
+    background:#007BFF;
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:10px;
+    text-align:center;
+    border:1px solid #ddd;
+}
+
+tr:nth-child(even){
+    background:#f2f2f2;
+}
+
+tr:hover{
+    background:#d6eaff;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>📋 Contact Management System</h2>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Message</th>
+</tr>
+
+<tbody id="contactTable"></tbody>
+
+</table>
+
+<script>
+
+fetch("http://localhost:8080/contacts")
+.then(response => response.json())
+.then(data => {
+
+let table=document.getElementById("contactTable");
+
+data.forEach(contact=>{
+
+table.innerHTML+=`
+<tr>
+<td>${contact.id}</td>
+<td>${contact.name}</td>
+<td>${contact.email}</td>
+<td>${contact.message ?? ""}</td>
+</tr>
+`;
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
