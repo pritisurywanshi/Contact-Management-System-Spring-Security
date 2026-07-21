@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f4f4f4;
+    margin:40px;
+}
+
+table{
+    width:80%;
+    margin:auto;
+    border-collapse:collapse;
+}
+
+th{
+    background:blue;
+    color:white;
+    padding:10px;
+}
+
+td{
+    border:1px solid gray;
+    padding:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2 align="center">Contact Management System</h2>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Message</th>
+</tr>
+
+<tbody id="contactTable"></tbody>
+
+</table>
+
+<br>
+
+<center>
+<a href="/logout">Logout</a>
+</center>
+
+<script>
+
+fetch("/contacts")
+.then(response=>response.json())
+.then(data=>{
+
+let table=document.getElementById("contactTable");
+
+data.forEach(contact=>{
+
+table.innerHTML+=`
+<tr>
+<td>${contact.id}</td>
+<td>${contact.name}</td>
+<td>${contact.email}</td>
+<td>${contact.message}</td>
+</tr>`;
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
